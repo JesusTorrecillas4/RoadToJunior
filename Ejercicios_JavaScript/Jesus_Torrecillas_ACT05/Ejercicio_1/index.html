@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Inicio de sesión</h1>
+
+    <div id="login">
+        <label>Usuario:</label>
+        <input type="text" id="usuario">
+        <span id="mensajeUsuario"></span>
+
+        <br><br>
+
+        <label>Contraseña:</label>
+        <input type="password" id="password">
+        <span id="mensajePassword"></span>
+    </div>
+
+    <div id="conectado" style="display: none;">
+        <h2>Estás conectado</h2>
+        <img id="foto" src="" alt="Foto de usuario">
+        <p id="nombreConectado"></p>
+        <button id="cerrarSesion">Cerrar sesión</button>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+    margin-top: 50px;
+}
+
+#imagen {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup {
+    display: none;
+    background-color: white;
+    border: 1px solid gray;
+    padding: 10px;
+    width: 200px;
+    margin: 15px auto;
+}
+
+#descripcion {
+    margin-top: 20px;
+}

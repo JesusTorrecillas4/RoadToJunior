@@ -1,0 +1,36 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+
+#tablero {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 10px;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.carta {
+    width: 100px;
+    height: 100px;
+    background-color: lightblue;
+    border: 1px solid gray;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.carta:hover {
+    background-color: skyblue;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#mensaje {
+    color: green;
+}
