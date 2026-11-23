@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tasques DOM</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Gestor de Tasques</h1>
+    <label>Rol:
+      <select id="rolSelect">
+        <option value="admin">Administrador</option>
+        <option value="user">Usuari normal</option>
+      </select>
+    </label>
+
+    <span id="zonaUsuari" class="ocult">
+      <label>Usuari:
+        <select id="usuariActiuSelect"></select>
+      </label>
+    </span>
+
+    <input type="text" id="nouUsuariInput" placeholder="Nou usuari..." />
+    <button id="registrarBtn">Registrar</button>
+  </header>
+
+  <!-- VISTA ADMINISTRADOR -->
+  <section id="vistaAdmin">
+    <h2>Admin — Tasques</h2>
+    <button id="mostrarFormBtn">+ Nova tasca</button>
+
+    <form id="formTasca" class="ocult">
+      <input type="hidden" id="editId" />
+      <input type="text" id="titolInput" placeholder="Títol" required />
+      <input type="text" id="descInput" placeholder="Descripció" required />
+      <select id="assignatSelect"></select>
+      <select id="estatSelect">
+        <option value="Pendents">Pendents</option>
+        <option value="En curs">En curs</option>
+        <option value="Finalitzades">Finalitzades</option>
+      </select>
+      <button type="submit">OK</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Títol</th>
+          <th>Descripció</th>
+          <th>Usuari</th>
+          <th>Estat</th>
+          <th>Accions</th>
+        </tr>
+      </thead>
+      <tbody id="taulaTasques"></tbody>
+    </table>
+  </section>
+
+  <!-- VISTA USUARI NORMAL -->
+  <section id="vistaUsuari" class="ocult">
+    <h2>Tasques de <span id="nomUsuariActual"></span></h2>
+    <div class="panells">
+      <div class="panell pendents" data-estat="Pendents">
+        <h3>Pendents</h3>
+        <div class="llista" data-estat="Pendents"></div>
+      </div>
+      <div class="panell en-curs" data-estat="En curs">
+        <h3>En curs</h3>
+        <div class="llista" data-estat="En curs"></div>
+      </div>
+      <div class="panell finalitzades" data-estat="Finalitzades">
+        <h3>Finalitzades</h3>
+        <div class="llista" data-estat="Finalitzades"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Barra superior */
+header {
+  background-color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.3rem;
+  margin-right: auto;
+  color: #111827;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+input[type="text"],
+select {
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background-color: #fff;
+  outline: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #2563eb;
+}
+
+/* Botons */
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Botons dins la taula (Editar / Esborrar) */
+td button:first-child {
+  background-color: #f59e0b;
+  margin-right: 6px;
+}
+
+td button:first-child:hover {
+  background-color: #d97706;
+}
+
+td button:last-child {
+  background-color: #ef4444;
+}
+
+td button:last-child:hover {
+  background-color: #dc2626;
+}
+
+.ocult {
+  display: none;
+}
+
+/* Contenidors principals */
+#vistaAdmin,
+#vistaUsuari {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  color: #111827;
+}
+
+/* Formulari de nova tasca */
+#formTasca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: #f9fafb;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+
+/* Taula Admin */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.92rem;
+}
+
+th {
+  background-color: #f9fafb;
+  color: #374151;
+  font-weight: 700;
+}
+
+tr:hover td {
+  background-color: #f9fafb;
+}
+
+/* Panells Drag & Drop */
+.panells {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.panell {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  min-height: 320px;
+  border: 2px solid transparent;
+}
+
+.panell h3 {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.llista {
+  min-height: 240px;
+}
+
+/* Colors per estat (requisit de l'enunciat) */
+.pendents {
+  background-color: #fef9c3; /* groc clar */
+  border-color: #fde047;
+}
+
+.en-curs {
+  background-color: #dbeafe; /* blau clar */
+  border-color: #93c5fd;
+}
+
+.finalitzades {
+  background-color: #dcfce7; /* verd clar */
+  border-color: #86efac;
+}
+
+/* Targetes de tasca */
+.tasca {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tasca:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.tasca:active {
+  cursor: grabbing;
+}
+
+.tasca strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.tasca p {
+  font-size: 0.88rem;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.tasca small {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #374151;
+  background-color: #f3f4f6;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Disseny diferenciat segons estat */
+.tasca.pendents {
+  border-left: 5px solid #eab308;
+}
+
+.tasca.en-curs {
+  border-left: 5px solid #3b82f6;
+}
+
+.tasca.finalitzades {
+  border-left: 5px solid #22c55e;
+  opacity: 0.85;
+}
+
+.tasca.finalitzades strong {
+  text-decoration: line-through;
+}
+
+/* Adaptació a pantalles petites */
+@media (max-width: 768px) {
+  .panells {
+    flex-direction: column;
+  }
+}
