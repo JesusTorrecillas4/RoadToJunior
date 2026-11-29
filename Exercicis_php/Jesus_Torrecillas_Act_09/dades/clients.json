@@ -1,0 +1,50 @@
+[
+    {
+        "nom": "javi",
+        "cognoms": "gomez",
+        "naixement": "2002-10-08",
+        "telefon": "872837762",
+        "correu": "javi@gmail.com",
+        "usuari": "javi",
+        "carrer": "carlos segundo 12",
+        "poblacio": "rubi",
+        "cp": "08222",
+        "tipus": "particular",
+        "origen": "amics",
+        "butlleti": "Si",
+        "condicions": "Si",
+        "codi_client": "GOM265"
+    },
+    {
+        "nom": "Jesus",
+        "cognoms": "torrecillas",
+        "naixement": "2010-08-10",
+        "telefon": "683187762",
+        "correu": "jesus@gmail.com",
+        "usuari": "jesus",
+        "carrer": "carre ponts 29",
+        "poblacio": "terrassa",
+        "cp": "08227",
+        "tipus": "particular",
+        "origen": "amics",
+        "butlleti": "Si",
+        "condicions": "Si",
+        "codi_client": "TOR441"
+    },
+    {
+        "nom": "Mario",
+        "cognoms": "gonzalez",
+        "naixement": "2001-10-17",
+        "telefon": "873178483",
+        "correu": "mario@gmail.com",
+        "usuari": "mario",
+        "carrer": "carre colom 12",
+        "poblacio": "sabadell",
+        "cp": "08224",
+        "tipus": "particular",
+        "origen": "amics",
+        "butlleti": "Si",
+        "condicions": "Si",
+        "codi_client": "GON409"
+    }
+]
