@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Drag and Drop</title>
+
+    <style>
+        .caja {
+            width: 200px;
+            height: 150px;
+            border: 2px solid black;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        #tarjeta {
+            background-color: lightblue;
+            padding: 15px;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Primera caja con la tarjeta -->
+    <div id="caja1" class="caja">
+
+        <!-- draggable permite arrastrar la tarjeta -->
+        <div id="tarjeta" draggable="true">
+            Arrástrame
+        </div>
+
+    </div>
+
+    <!-- Segunda caja vacía -->
+    <div id="caja2" class="caja"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
