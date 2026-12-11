@@ -1,0 +1,83 @@
+/* Estilos generales de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+}
+
+/* Formulario */
+form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Campos del formulario */
+input, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+/* Campo del mensaje */
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Botones */
+button {
+    background-color: #1d9bf0;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Efecto al pasar el ratón */
+button:hover {
+    opacity: 0.8;
+}
+
+/* Tarjeta de cada publicación */
+.tarjeta {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Nombre del autor */
+.tarjeta h3 {
+    margin-top: 0;
+}
+
+/* Fecha de publicación */
+small {
+    color: gray;
+}
+
+/* Botón de eliminar */
+.eliminar {
+    display: block;
+    margin-top: 10px;
+    background-color: #dc3545;
+}
+
+/* Avisos */
+#aviso {
+    text-align: center;
+}
