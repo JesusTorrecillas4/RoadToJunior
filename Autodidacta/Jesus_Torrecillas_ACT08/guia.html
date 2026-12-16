@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Jardinet | Guia d'estil</title>
+
+    <!-- Importo Tailwind CSS 4 mediante CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+
+        /* ========== 1. TOKENS PERSONALIZADOS ========== */
+
+        @theme {
+            /* Elimino los tokens predeterminados de Tailwind */
+            --color-*: initial;
+            --font-*: initial;
+            --text-*: initial;
+            --radius-*: initial;
+            --breakpoint-*: initial;
+            --container-*: initial;
+
+            /* Colores de la página */
+            --color-accent: #36563E;
+            --color-accent-hover: #294331;
+            --color-accent-suau: #C6D3BB;
+            --color-suport: #DCE4D2;
+            --color-fons: #EDE8DC;
+            --color-superficie: #F4EFE5;
+            --color-text: #303B30;
+            --color-text-boto: #F8F3E9;
+            --color-vora: #6D7B66;
+            --color-focus: #36563E;
+            --color-inactiu: #D1D4C8;
+
+            /* Tipografías: sans para textos y serif para títulos */
+            --font-sans: system-ui, sans-serif;
+            --font-serif: Georgia, serif;
+
+            /* Escala tipográfica con razón 1,2 */
+            --text-petit: 13.33px;
+            --text-base: 16px;
+            --text-destacat: 19.20px;
+            --text-subtitol: 23.04px;
+            --text-seccio: 27.65px;
+            --text-principal: 33.18px;
+            --text-hero: 39.81px;
+            --text-gran: 47.78px;
+
+            /* Unidad de espacio: p-4 = 4 x 4px = 16px */
+            --spacing: 4px;
+
+            /* Bordes redondeados */
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-pildora: 9999px;
+
+            /* Puntos de corte: tablet y ordenador */
+            --breakpoint-md: 48rem;
+            --breakpoint-lg: 64rem;
+
+            /* Anchura máxima del contenido: 1152px */
+            --container-contingut: 72rem;
+        }
+
+        /* ========== 2. ESTILOS BASE Y MODO OSCURO ========== */
+
+        @layer base {
+            /* Detecto el modo oscuro del sistema y cambio los tokens */
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --color-accent: #45684C;
+                    --color-accent-hover: #36543C;
+                    --color-accent-suau: #354A38;
+                    --color-suport: #293A2D;
+                    --color-fons: #19221B;
+                    --color-superficie: #243127;
+                    --color-text: #E6E9DC;
+                    --color-text-boto: #F8F3E9;
+                    --color-vora: #91A48D;
+                    --color-focus: #C6D3BB;
+                    --color-inactiu: #3B493D;
+                }
+            }
+
+            /* Fondo general, color del texto, tipografía y tamaño */
+            body {
+                @apply bg-fons text-text font-sans text-base;
+            }
+
+            /* Aplico Georgia a todos los títulos */
+            h1, h2, h3 {
+                @apply font-serif;
+            }
+
+            /* Muestro un contorno al navegar con la tecla Tab */
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid var(--color-focus);
+                outline-offset: 4px;
+            }
+
+            /* Focus claro sobre fondos oscuros */
+            header a:focus-visible,
+            footer a:focus-visible {
+                outline-color: var(--color-text-boto);
+            }
+        }
+
+        /* ========== 3. COMPONENTES REUTILIZABLES ========== */
+
+        @layer components {
+            /* Contenedor centrado con anchura máxima de 1152px */
+            .contenidor {
+                @apply max-w-contingut mx-auto px-4 md:px-8;
+            }
+
+            /* Botón: fondo, texto, padding, bordes y transición */
+            .boto {
+                @apply inline-block bg-accent text-text-boto px-6 py-3
+                rounded-md font-semibold transition-colors duration-300;
+            }
+
+            /* Estado hover del botón */
+            .boto:hover,
+            .boto-hover {
+                @apply bg-accent-hover;
+            }
+
+            /* Estado focus del botón */
+            .boto-focus {
+                outline: 2px solid var(--color-focus);
+                outline-offset: 4px;
+            }
+
+            /* Estado desactivado */
+            .boto:disabled {
+                @apply bg-inactiu text-text cursor-not-allowed;
+            }
+
+            /* Tarjeta reutilizable */
+            .targeta {
+                @apply bg-superficie border border-vora rounded-lg
+                overflow-hidden transition-transform duration-300;
+            }
+
+            /* Animación de la tarjeta al pasar el ratón */
+            .targeta:hover,
+            .targeta-hover {
+                @apply -translate-y-1;
+            }
+
+            /* Imagen con altura de 224px */
+            .foto-ram {
+                @apply w-full h-56 object-cover;
+            }
+
+            /* Etiquetas informativas */
+            .etiqueta {
+                @apply inline-block bg-accent-suau text-text px-3 py-1
+                rounded-pildora text-petit font-semibold;
+            }
+
+            /* Enlaces reutilizables */
+            .enllac {
+                @apply font-medium underline-offset-4;
+            }
+
+            /* Estado hover del enlace */
+            .enllac:hover,
+            .enllac-hover {
+                @apply underline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+
+    <!-- Fondo verde, texto crema y padding vertical de 24px -->
+    <header class="bg-accent text-text-boto py-6">
+        <!-- Vertical en móvil y horizontal desde tablet -->
+        <div class="contenidor flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-seccio font-serif font-bold">❀ El Jardinet</p>
+            <a href="index.html" class="enllac underline">Tornar a la web</a>
+        </div>
+    </header>
+
+    <!-- Contenedor principal con padding vertical de 48px -->
+    <main class="contenidor py-12">
+
+        <!-- ========== PRESENTACIÓN DE LA GUÍA ========== -->
+
+        <!-- Fondo salvia, esquinas de 24px y padding de 32px -->
+        <section class="bg-suport rounded-xl p-8 mb-12">
+            <span class="etiqueta mb-4">Identitat visual · ACT08</span>
+            <h1 class="text-hero font-bold mb-4">Guia d'estil</h1>
+            <p class="text-destacat leading-relaxed">
+                Sistema de disseny d'El Jardinet. Una identitat propera, natural i coherent.
+            </p>
+        </section>
+
+        <!-- ========== 1. PALETA DE COLORES ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-4">01. Paleta de colors</h2>
+            <p class="mb-8">Colors inspirats en la natura, les plantes i els materials artesanals.</p>
+
+            <!-- Una columna en móvil, dos en tablet y tres en ordenador -->
+            <!-- gap-5: separación de 20px -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- Color principal: h-20 equivale a 80px de altura -->
+                <div class="targeta p-5">
+                    <div class="bg-accent h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Accent</h3>
+                    <p>Clar: #36563E</p>
+                    <p>Fosc: #45684C</p>
+                    <p class="text-petit mt-2">--color-accent</p>
+                </div>
+
+                <!-- Color hover -->
+                <div class="targeta p-5">
+                    <div class="bg-accent-hover h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Accent hover</h3>
+                    <p>Clar: #294331</p>
+                    <p>Fosc: #36543C</p>
+                    <p class="text-petit mt-2">--color-accent-hover</p>
+                </div>
+
+                <!-- Verde suave -->
+                <div class="targeta p-5">
+                    <div class="bg-accent-suau h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Accent suau</h3>
+                    <p>Clar: #C6D3BB</p>
+                    <p>Fosc: #354A38</p>
+                    <p class="text-petit mt-2">--color-accent-suau</p>
+                </div>
+
+                <!-- Color de apoyo -->
+                <div class="targeta p-5">
+                    <div class="bg-suport h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Suport</h3>
+                    <p>Clar: #DCE4D2</p>
+                    <p>Fosc: #293A2D</p>
+                    <p class="text-petit mt-2">--color-suport</p>
+                </div>
+
+                <!-- Fondo general -->
+                <div class="targeta p-5">
+                    <div class="bg-fons h-20 rounded-md border border-vora mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Fons</h3>
+                    <p>Clar: #EDE8DC</p>
+                    <p>Fosc: #19221B</p>
+                    <p class="text-petit mt-2">--color-fons</p>
+                </div>
+
+                <!-- Superficies -->
+                <div class="targeta p-5">
+                    <div class="bg-superficie h-20 rounded-md border border-vora mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Superfície</h3>
+                    <p>Clar: #F4EFE5</p>
+                    <p>Fosc: #243127</p>
+                    <p class="text-petit mt-2">--color-superficie</p>
+                </div>
+
+                <!-- Texto principal -->
+                <div class="targeta p-5">
+                    <div class="bg-text h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Text principal</h3>
+                    <p>Clar: #303B30</p>
+                    <p>Fosc: #E6E9DC</p>
+                    <p class="text-petit mt-2">--color-text</p>
+                </div>
+
+                <!-- Texto crema de los botones -->
+                <div class="targeta p-5">
+                    <div class="bg-text-boto h-20 rounded-md border border-vora mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Text del botó</h3>
+                    <p>Clar: #F8F3E9</p>
+                    <p>Fosc: #F8F3E9</p>
+                    <p class="text-petit mt-2">--color-text-boto</p>
+                </div>
+
+                <!-- Bordes -->
+                <div class="targeta p-5">
+                    <div class="bg-vora h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Vora</h3>
+                    <p>Clar: #6D7B66</p>
+                    <p>Fosc: #91A48D</p>
+                    <p class="text-petit mt-2">--color-vora</p>
+                </div>
+
+                <!-- Focus -->
+                <div class="targeta p-5">
+                    <div class="bg-focus h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Focus</h3>
+                    <p>Clar: #36563E</p>
+                    <p>Fosc: #C6D3BB</p>
+                    <p class="text-petit mt-2">--color-focus</p>
+                </div>
+
+                <!-- Estado desactivado -->
+                <div class="targeta p-5">
+                    <div class="bg-inactiu h-20 rounded-md mb-4"></div>
+                    <h3 class="text-destacat font-bold mb-2">Inactiu</h3>
+                    <p>Clar: #D1D4C8</p>
+                    <p>Fosc: #3B493D</p>
+                    <p class="text-petit mt-2">--color-inactiu</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. TIPOGRAFÍA ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-6">02. Tipografia</h2>
+
+            <!-- Muestro las dos familias tipográficas en dos columnas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="targeta p-6">
+                    <p class="text-gran font-serif mb-4">Aa</p>
+                    <h3 class="text-subtitol font-bold mb-2">Georgia</h3>
+                    <p>Tipografia dels títols.</p>
+                    <p class="text-petit mt-2">--font-serif</p>
+                </div>
+                <div class="targeta p-6">
+                    <p class="text-gran font-sans mb-4">Aa</p>
+                    <h3 class="text-subtitol font-bold mb-2">System UI</h3>
+                    <p>Tipografia dels textos i botons.</p>
+                    <p class="text-petit mt-2">--font-sans</p>
+                </div>
+            </div>
+
+            <!-- Escala tipográfica: cada tamaño multiplica el anterior por 1,2 -->
+            <div class="bg-superficie rounded-lg border border-vora p-6">
+                <p class="mb-8">Mida base: 16px. Raó de l'escala: 1,2.</p>
+                <p class="text-gran font-serif mb-4">Gran · 47,78px</p>
+                <p class="text-hero font-serif mb-4">Hero · 39,81px</p>
+                <p class="text-principal font-serif mb-4">Principal · 33,18px</p>
+                <p class="text-seccio font-serif mb-4">Secció · 27,65px</p>
+                <p class="text-subtitol font-serif mb-4">Subtítol · 23,04px</p>
+                <p class="text-destacat mb-4">Destacat · 19,20px</p>
+                <p class="text-base mb-4">Base · 16px</p>
+                <p class="text-petit">Petit · 13,33px</p>
+            </div>
+        </section>
+
+        <!-- ========== 3. ESPACIADOS ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-4">03. Espais</h2>
+            <p class="mb-6">La unitat base és de 4px. Les classes multipliquen aquest valor.</p>
+
+            <!-- flex-wrap: permite saltar de línea -->
+            <!-- items-end: alinea por abajo | gap-6: separación de 24px -->
+            <div class="bg-superficie border border-vora rounded-lg p-6 flex flex-wrap items-end gap-6">
+                <div>
+                    <div class="bg-accent w-1 h-1 mb-2"></div>
+                    <p>4px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-2 h-2 mb-2"></div>
+                    <p>8px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-3 h-3 mb-2"></div>
+                    <p>12px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-4 h-4 mb-2"></div>
+                    <p>16px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-5 h-5 mb-2"></div>
+                    <p>20px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-6 h-6 mb-2"></div>
+                    <p>24px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-8 h-8 mb-2"></div>
+                    <p>32px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-10 h-10 mb-2"></div>
+                    <p>40px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-12 h-12 mb-2"></div>
+                    <p>48px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-16 h-16 mb-2"></div>
+                    <p>64px</p>
+                </div>
+                <div>
+                    <div class="bg-accent w-24 h-24 mb-2"></div>
+                    <p>96px</p>
+                </div>
+            </div>
+            <p class="text-petit mt-4">Altures d'imatges: 224px, 320px i 448px.</p>
+        </section>
+
+        <!-- ========== 4. BORDES REDONDEADOS ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-6">04. Radis</h2>
+
+            <!-- Cuatro ejemplos de bordes redondeados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-suport border border-vora rounded-md p-6 text-center">
+                    <p class="font-bold">Mitjà</p>
+                    <p>8px</p>
+                </div>
+                <div class="bg-suport border border-vora rounded-lg p-6 text-center">
+                    <p class="font-bold">Gran</p>
+                    <p>16px</p>
+                </div>
+                <div class="bg-suport border border-vora rounded-xl p-6 text-center">
+                    <p class="font-bold">Extra gran</p>
+                    <p>24px</p>
+                </div>
+                <div class="bg-suport border border-vora rounded-pildora p-6 text-center">
+                    <p class="font-bold">Píndola</p>
+                    <p>9999px</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 5. RESPONSIVE Y ANCHURAS ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-6">05. Disseny responsive</h2>
+
+            <!-- Muestro los puntos de corte utilizados en la página -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="targeta p-6">
+                    <h3 class="text-subtitol font-bold mb-3">Mòbil</h3>
+                    <p>Menys de 768px.</p>
+                    <p>Classes sense prefix.</p>
+                    <p>Una columna.</p>
+                </div>
+                <div class="targeta p-6">
+                    <h3 class="text-subtitol font-bold mb-3">Tauleta</h3>
+                    <p>Des de 48rem (768px).</p>
+                    <p>Prefix md:</p>
+                    <p>Dues columnes al catàleg.</p>
+                </div>
+                <div class="targeta p-6">
+                    <h3 class="text-subtitol font-bold mb-3">Ordinador</h3>
+                    <p>Des de 64rem (1024px).</p>
+                    <p>Prefix lg:</p>
+                    <p>Quatre columnes al catàleg.</p>
+                </div>
+            </div>
+
+            <!-- Anchura máxima del contenido -->
+            <div class="bg-suport rounded-lg p-6 mt-6">
+                <p class="font-bold mb-2">Amplada màxima del contingut</p>
+                <p>72rem = 1152px.</p>
+                <p>Token: --container-contingut.</p>
+                <p>Component: .contenidor.</p>
+            </div>
+        </section>
+
+        <!-- ========== 6. COMPONENTES Y ESTADOS ========== -->
+
+        <section class="mb-16">
+            <h2 class="text-seccio font-bold mb-6">06. Components</h2>
+
+            <!-- BOTONES: normal, hover, focus y desactivado -->
+            <h3 class="text-subtitol font-bold mb-6">Botons</h3>
+            <div class="bg-superficie rounded-lg border border-vora p-6 mb-10">
+                <div class="flex flex-wrap gap-8">
+                    <div>
+                        <p class="mb-3">Normal</p>
+                        <button class="boto">Encarregar</button>
+                    </div>
+                    <div>
+                        <p class="mb-3">Hover</p>
+                        <button class="boto boto-hover">Encarregar</button>
+                    </div>
+                    <div>
+                        <p class="mb-3">Focus visible</p>
+                        <button class="boto boto-focus">Encarregar</button>
+                    </div>
+                    <div>
+                        <p class="mb-3">Desactivat</p>
+                        <button class="boto" disabled>Encarregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETAS: normal y hover -->
+            <h3 class="text-subtitol font-bold mb-6">Targetes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+                <!-- Tarjeta normal -->
+                <div>
+                    <p class="mb-4">Normal</p>
+                    <article class="targeta">
+                        <img src="imatges/temporada.jpg" alt="Ram de temporada" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Flors fresques</span>
+                            <h3 class="text-subtitol font-bold mb-3">Temporada</h3>
+                            <p>Flors de cada estació.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Tarjeta con hover simulado -->
+                <div>
+                    <p class="mb-4">Hover</p>
+                    <article class="targeta targeta-hover">
+                        <img src="imatges/temporada.jpg" alt="Ram de temporada" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Flors fresques</span>
+                            <h3 class="text-subtitol font-bold mb-3">Temporada</h3>
+                            <p>Flors de cada estació.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <p class="mb-10">Les targetes són informatives i no són elements interactius.</p>
+
+            <!-- ETIQUETAS: elementos informativos -->
+            <h3 class="text-subtitol font-bold mb-4">Etiquetes</h3>
+            <div class="flex flex-wrap gap-4 mb-10">
+                <span class="etiqueta">Flors fresques</span>
+                <span class="etiqueta">Moments únics</span>
+                <span class="etiqueta">Al teu gust</span>
+            </div>
+            <p class="mb-10">Les etiquetes són informatives i només tenen un estat visual.</p>
+
+            <!-- ENLACES: normal, hover y focus -->
+            <h3 class="text-subtitol font-bold mb-4">Enllaços</h3>
+            <div class="bg-superficie border border-vora rounded-lg p-6 flex flex-wrap gap-8 mb-10">
+                <div>
+                    <p class="mb-3">Normal</p>
+                    <a href="index.html" class="enllac">Inici</a>
+                </div>
+                <div>
+                    <p class="mb-3">Hover</p>
+                    <a href="index.html" class="enllac enllac-hover">Inici</a>
+                </div>
+                <div>
+                    <p class="mb-3">Focus visible</p>
+                    <a href="index.html" class="enllac boto-focus">Inici</a>
+                </div>
+            </div>
+
+            <!-- CONTENEDOR: limita la anchura del contenido -->
+            <h3 class="text-subtitol font-bold mb-4">Contenidor</h3>
+            <div class="contenidor border border-vora rounded-lg py-6 mb-10">
+                Contingut centrat amb una amplada màxima de 72rem.
+            </div>
+
+            <!-- INDICADOR DE PASO: círculo de 64px -->
+            <h3 class="text-subtitol font-bold mb-4">Indicador de pas</h3>
+            <div class="bg-accent text-text-boto w-16 h-16 rounded-pildora flex items-center justify-center text-subtitol font-bold">
+                01
+            </div>
+        </section>
+
+        <!-- ========== 7. ACCESIBILIDAD ========== -->
+
+        <section class="bg-suport rounded-xl p-8">
+            <h2 class="text-seccio font-bold mb-4">07. Accessibilitat</h2>
+            <p class="mb-4">
+                La pàgina adapta els colors automàticament segons el mode clar o fosc del sistema.
+            </p>
+            <p class="mb-4">
+                Els elements interactius tenen un contorn visible quan es navega amb la tecla Tab.
+            </p>
+            <p>
+                El contrast mínim requerit és de 4,5:1 per al text normal
+                i de 3:1 per al text gran i les vores.
+            </p>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER DE LA GUÍA ========== -->
+
+    <!-- Fondo verde, texto crema y padding vertical de 40px -->
+    <footer class="bg-accent text-text-boto py-10">
+        <div class="contenidor text-center">
+            <h2 class="text-seccio font-bold mb-4">❀ El Jardinet</h2>
+            <p class="mb-4">Guia d'estil · Jesus Torrecillas · ACT08</p>
+            <a href="index.html" class="enllac underline">Tornar a la pàgina principal</a>
+        </div>
+    </footer>
+</body>
+</html>

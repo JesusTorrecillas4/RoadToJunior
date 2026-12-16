@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>El Jardinet | Floristeria</title>
+
+    <!-- Importo Tailwind CSS 4 mediante CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+
+        /* ========== 1. TOKENS PERSONALIZADOS ========== */
+
+        @theme {
+            /* Elimino los tokens predeterminados de Tailwind */
+            --color-*: initial;
+            --font-*: initial;
+            --text-*: initial;
+            --radius-*: initial;
+            --breakpoint-*: initial;
+            --container-*: initial;
+
+            /* Colores de la página */
+            --color-accent: #36563E;
+            --color-accent-hover: #294331;
+            --color-accent-suau: #C6D3BB;
+            --color-suport: #DCE4D2;
+            --color-fons: #EDE8DC;
+            --color-superficie: #F4EFE5;
+            --color-text: #303B30;
+            --color-text-boto: #F8F3E9;
+            --color-vora: #6D7B66;
+            --color-focus: #36563E;
+            --color-inactiu: #D1D4C8;
+
+            /* Tipografías: sans para textos y serif para títulos */
+            --font-sans: system-ui, sans-serif;
+            --font-serif: Georgia, serif;
+
+            /* Escala tipográfica con razón 1,2 */
+            --text-petit: 13.33px;
+            --text-base: 16px;
+            --text-destacat: 19.20px;
+            --text-subtitol: 23.04px;
+            --text-seccio: 27.65px;
+            --text-principal: 33.18px;
+            --text-hero: 39.81px;
+            --text-gran: 47.78px;
+
+            /* Unidad de espacio: p-4 = 4 x 4px = 16px */
+            --spacing: 4px;
+
+            /* Bordes redondeados */
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-pildora: 9999px;
+
+            /* Puntos de corte: tablet y ordenador */
+            --breakpoint-md: 48rem;
+            --breakpoint-lg: 64rem;
+
+            /* Anchura máxima del contenido: 1152px */
+            --container-contingut: 72rem;
+        }
+
+        /* ========== 2. ESTILOS BASE Y MODO OSCURO ========== */
+
+        @layer base {
+            /* Detecto el modo oscuro del sistema y cambio los tokens */
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --color-accent: #45684C;
+                    --color-accent-hover: #36543C;
+                    --color-accent-suau: #354A38;
+                    --color-suport: #293A2D;
+                    --color-fons: #19221B;
+                    --color-superficie: #243127;
+                    --color-text: #E6E9DC;
+                    --color-text-boto: #F8F3E9;
+                    --color-vora: #91A48D;
+                    --color-focus: #C6D3BB;
+                    --color-inactiu: #3B493D;
+                }
+            }
+
+            /* Fondo general, color del texto, tipografía y tamaño */
+            body {
+                @apply bg-fons text-text font-sans text-base;
+            }
+
+            /* Aplico Georgia a todos los títulos */
+            h1, h2, h3 {
+                @apply font-serif;
+            }
+
+            /* Muestro un contorno al navegar con la tecla Tab */
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid var(--color-focus);
+                outline-offset: 4px;
+            }
+
+            /* Focus claro sobre fondos oscuros */
+            footer a:focus-visible {
+                outline-color: var(--color-text-boto);
+            }
+        }
+
+        /* ========== 3. COMPONENTES REUTILIZABLES ========== */
+
+        @layer components {
+            /* Contenedor: anchura máxima, centrado y padding horizontal */
+            /* px-4 = 16px | md:px-8 = 32px desde tablet */
+            .contenidor {
+                @apply max-w-contingut mx-auto px-4 md:px-8;
+            }
+
+            /* Botón: fondo verde, texto crema y bordes de 8px */
+            /* px-6 = 24px | py-3 = 12px | duration-300 = 0,3 segundos */
+            .boto {
+                @apply inline-block bg-accent text-text-boto px-6 py-3
+                rounded-md font-semibold transition-colors duration-300;
+            }
+
+            /* Hover: cambio el fondo al pasar el ratón */
+            .boto:hover,
+            .boto-hover {
+                @apply bg-accent-hover;
+            }
+
+            /* Represento el focus en la guía de estilos */
+            .boto-focus {
+                outline: 2px solid var(--color-focus);
+                outline-offset: 4px;
+            }
+
+            /* Botón desactivado: cambio colores y cursor */
+            .boto:disabled {
+                @apply bg-inactiu text-text cursor-not-allowed;
+            }
+
+            /* Tarjeta: fondo crema, borde, esquinas y transición */
+            /* overflow-hidden evita que la imagen sobresalga */
+            .targeta {
+                @apply bg-superficie border border-vora rounded-lg
+                overflow-hidden transition-transform duration-300;
+            }
+
+            /* Desplazo la tarjeta 4px hacia arriba al pasar el ratón */
+            .targeta:hover,
+            .targeta-hover {
+                @apply -translate-y-1;
+            }
+
+            /* Imagen: anchura completa, altura 224px y sin deformar */
+            .foto-ram {
+                @apply w-full h-56 object-cover;
+            }
+
+            /* Etiqueta: fondo suave, padding y forma redondeada */
+            .etiqueta {
+                @apply inline-block bg-accent-suau text-text px-3 py-1
+                rounded-pildora text-petit font-semibold;
+            }
+
+            /* Enlaces: grosor medio y separación del subrayado */
+            .enllac {
+                @apply font-medium underline-offset-4;
+            }
+
+            /* Subrayo los enlaces al pasar el ratón */
+            .enllac:hover,
+            .enllac-hover {
+                @apply underline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== SECCIÓN 1: CABECERA Y NAVEGACIÓN ========== -->
+
+    <!-- Barra superior: fondo verde, texto centrado y padding de 8px -->
+    <div class="bg-accent text-text-boto text-center text-petit py-2 px-4">
+        Flors fresques · Rams artesanals · Fets amb amor
+    </div>
+
+    <!-- Cabecera: fondo crema y borde inferior -->
+    <header class="bg-superficie border-b border-vora">
+        <!-- flex-col: vertical en móvil | md:flex-row: horizontal en tablet -->
+        <!-- items-center: centra | justify-between: separa | gap-4: 16px -->
+        <div class="contenidor flex flex-col md:flex-row items-center justify-between gap-4 py-5">
+
+            <!-- Logotipo: tamaño de sección, Georgia y negrita -->
+            <a href="index.html" class="text-seccio font-serif font-bold">
+                ❀ El Jardinet
+            </a>
+
+            <!-- Menú: flex-wrap permite saltar de línea, gap-6 separa 24px -->
+            <nav aria-label="Navegació principal" class="flex flex-wrap justify-center gap-6">
+                <a href="#inici" class="enllac">Inici</a>
+                <a href="#nosaltres" class="enllac">Nosaltres</a>
+                <a href="#rams" class="enllac">Rams</a>
+                <a href="#casaments" class="enllac">Casaments</a>
+                <a href="#contacte" class="enllac">Contacte</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== SECCIÓN 2: PRESENTACIÓN PRINCIPAL ========== -->
+
+        <!-- Fondo salvia y padding vertical de 64px, 96px en ordenador -->
+        <section id="inici" class="bg-suport py-16 lg:py-24">
+            <!-- Grid: una columna en móvil y dos desde tablet -->
+            <!-- items-center: centra verticalmente | gap-10: separación 40px -->
+            <div class="contenidor grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+                <div>
+                    <!-- Etiqueta reutilizable con margen inferior de 20px -->
+                    <span class="etiqueta mb-5">La teva floristeria de barri</span>
+
+                    <!-- Título: 39,81px en móvil y 47,78px en ordenador -->
+                    <!-- leading-tight: reduce la separación entre líneas -->
+                    <h1 class="text-hero lg:text-gran font-bold leading-tight mb-6">
+                        Flors que expliquen històries.
+                    </h1>
+
+                    <!-- Descripción: texto de 19,20px y margen inferior de 32px -->
+                    <p class="text-destacat leading-relaxed mb-8">
+                        Descobreix rams únics, elaborats amb flors fresques i molta dedicació.
+                        Perquè cada moment especial mereix les seves flors.
+                    </p>
+
+                    <!-- Botón principal: lleva al apartado de contacto -->
+                    <a href="#contacte" class="boto">Encarrega el teu ram →</a>
+
+                    <!-- Texto pequeño con margen superior de 16px -->
+                    <p class="mt-4 text-petit">Rams personalitzats per a cada ocasió.</p>
+                </div>
+
+                <!-- Imagen: anchura completa, altura 320px y 448px en PC -->
+                <!-- object-cover: recorta sin deformar | rounded-xl: 24px -->
+                <img src="imatges/personalitzat.jpg" alt="Ram artesanal amb flors naturals"
+                     class="w-full h-80 lg:h-112 object-cover rounded-xl">
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN 3: NOSOTROS (DOS COLUMNAS IGUALES) ========== -->
+
+        <!-- Una columna en móvil, dos en tablet, separación de 40px -->
+        <section id="nosaltres" class="contenidor grid grid-cols-1 md:grid-cols-2 gap-10 py-16 items-center">
+
+            <!-- Columna izquierda: imagen de 320px de altura -->
+            <img src="imatges/temporada.jpg" alt="Flors fresques de temporada"
+                 class="w-full h-80 object-cover rounded-xl">
+
+            <!-- Columna derecha: información del negocio -->
+            <div>
+                <span class="etiqueta mb-4">La nostra essència</span>
+
+                <!-- Título: tamaño de 27,65px y margen inferior de 16px -->
+                <h2 class="text-seccio font-bold mb-4">Petits detalls, grans emocions.</h2>
+
+                <!-- leading-relaxed: aumenta la separación entre líneas -->
+                <p class="leading-relaxed mb-4">
+                    A El Jardinet creiem que les flors són una manera especial
+                    de comunicar allò que sentim.
+                </p>
+                <p class="leading-relaxed mb-6">
+                    Som una floristeria de barri que treballa amb flors fresques,
+                    materials naturals i rams preparats amb cura.
+                </p>
+
+                <!-- Lista vertical con separación de 12px entre elementos -->
+                <ul class="flex flex-col gap-3 font-medium">
+                    <li>✓ Flors fresques de temporada</li>
+                    <li>✓ Atenció propera i personalitzada</li>
+                    <li>✓ Rams elaborats artesanalment</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN 4: CATÁLOGO DE RAMOS ========== -->
+
+        <!-- Fondo salvia y padding vertical de 64px -->
+        <section id="rams" class="bg-suport py-16">
+            <div class="contenidor">
+
+                <!-- Cabecera del catálogo: centrada y margen inferior de 40px -->
+                <div class="text-center mb-10">
+                    <span class="etiqueta mb-4">Fets especialment per a tu</span>
+                    <h2 class="text-seccio font-bold mb-3">Troba el teu ram ideal</h2>
+                    <p class="text-destacat">Una flor per a cada història.</p>
+                </div>
+
+                <!-- Responsive: 1 columna en móvil, 2 en tablet y 4 en PC -->
+                <!-- gap-6: separación de 24px entre tarjetas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Tarjeta 1: temporada -->
+                    <!-- targeta: componente reutilizable | foto-ram: imagen común -->
+                    <!-- p-5: padding de 20px | mb-3: margen inferior de 12px -->
+                    <article class="targeta">
+                        <img src="imatges/temporada.jpg" alt="Ram de flors de temporada" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Flors fresques</span>
+                            <h3 class="text-subtitol font-bold mb-3">Temporada</h3>
+                            <p class="leading-relaxed">Colors i aromes naturals de cada estació.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2: bodas -->
+                    <article class="targeta">
+                        <img src="imatges/casament.jpg" alt="Ram de núvia amb flors blanques" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Moments únics</span>
+                            <h3 class="text-subtitol font-bold mb-3">Casaments</h3>
+                            <p class="leading-relaxed">Rams especials per al dia més important.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3: cumpleaños -->
+                    <article class="targeta">
+                        <img src="imatges/aniversari.jpg" alt="Ram de flors per a aniversaris" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Celebracions</span>
+                            <h3 class="text-subtitol font-bold mb-3">Aniversaris</h3>
+                            <p class="leading-relaxed">El detall perfecte per sorprendre algú especial.</p>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 4: personalizados -->
+                    <article class="targeta">
+                        <img src="imatges/personalitzat.jpg" alt="Ram personalitzat artesanal" class="foto-ram">
+                        <div class="p-5">
+                            <span class="etiqueta mb-3">Al teu gust</span>
+                            <h3 class="text-subtitol font-bold mb-3">Personalitzats</h3>
+                            <p class="leading-relaxed">Escull les flors, els colors i nosaltres fem la resta.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Botón centrado con margen superior de 40px -->
+                <div class="text-center mt-10">
+                    <a href="#contacte" class="boto">Vull el meu ram</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN 5: BODAS (COLUMNAS DESIGUALES) ========== -->
+
+        <section id="casaments" class="contenidor py-16">
+            <!-- Fondo crema, bordes de 24px y tres columnas desde tablet -->
+            <div class="bg-superficie rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-3">
+
+                <!-- El texto ocupa dos de las tres columnas: proporción 2:1 -->
+                <!-- p-8: padding 32px | lg:p-12: 48px en ordenador -->
+                <!-- justify-center: centra verticalmente | items-start: alinea a la izquierda -->
+                <div class="md:col-span-2 p-8 lg:p-12 flex flex-col justify-center items-start">
+                    <span class="etiqueta mb-4">El vostre gran dia</span>
+                    <h2 class="text-seccio font-bold mb-5">Flors per a un dia inoblidable.</h2>
+                    <p class="leading-relaxed mb-4">
+                        Dissenyem rams de núvia i decoracions florals que reflecteixen
+                        la vostra personalitat.
+                    </p>
+                    <p class="leading-relaxed mb-6">
+                        Us acompanyem en cada detall perquè el vostre casament sigui
+                        tan especial com sempre heu imaginat.
+                    </p>
+                    <a href="#contacte" class="boto">Parlem del vostre casament</a>
+                </div>
+
+                <!-- La imagen ocupa la columna restante -->
+                <!-- h-80: altura 320px | md:h-full: altura completa desde tablet -->
+                <img src="imatges/casament.jpg" alt="Ram de núvia per a un casament"
+                     class="w-full h-80 md:h-full object-cover">
+            </div>
+        </section>
+
+        <!-- ========== SECCIÓN 6: SECCIÓN LIBRE CON FLEXBOX ========== -->
+
+        <section id="contacte" class="bg-accent-suau py-16">
+            <div class="contenidor">
+
+                <!-- Título y descripción centrados -->
+                <div class="text-center mb-10">
+                    <h2 class="text-seccio font-bold mb-4">El teu ram en tres passos</h2>
+                    <p class="text-destacat">Fàcil, proper i totalment personalitzat.</p>
+                </div>
+
+                <!-- Flexbox: vertical en móvil y horizontal desde tablet -->
+                <!-- gap-8: separación de 32px -->
+                <ol class="flex flex-col md:flex-row gap-8">
+
+                    <!-- Paso 1: flex-1 hace que todos ocupen el mismo espacio -->
+                    <li class="flex-1 text-center p-6">
+                        <!-- Círculo de 64px con número centrado -->
+                        <!-- mx-auto: centra el círculo | rounded-pildora: forma circular -->
+                        <div class="bg-accent text-text-boto w-16 h-16 rounded-pildora flex items-center justify-center mx-auto mb-5 text-subtitol font-bold">
+                            01
+                        </div>
+                        <h3 class="text-subtitol font-bold mb-3">Tria</h3>
+                        <p>Escull el tipus de ram que més t'agradi.</p>
+                    </li>
+
+                    <!-- Paso 2 -->
+                    <li class="flex-1 text-center p-6">
+                        <div class="bg-accent text-text-boto w-16 h-16 rounded-pildora flex items-center justify-center mx-auto mb-5 text-subtitol font-bold">
+                            02
+                        </div>
+                        <h3 class="text-subtitol font-bold mb-3">Personalitza</h3>
+                        <p>Explica'ns els colors i les flors que prefereixes.</p>
+                    </li>
+
+                    <!-- Paso 3 -->
+                    <li class="flex-1 text-center p-6">
+                        <div class="bg-accent text-text-boto w-16 h-16 rounded-pildora flex items-center justify-center mx-auto mb-5 text-subtitol font-bold">
+                            03
+                        </div>
+                        <h3 class="text-subtitol font-bold mb-3">Recull</h3>
+                        <p>Vine a buscar el teu ram preparat amb molta cura.</p>
+                    </li>
+                </ol>
+
+                <!-- Bloque de contacto: fondo crema, padding 32px y texto centrado -->
+                <div class="bg-superficie rounded-lg p-8 mt-8 text-center">
+                    <h3 class="text-subtitol font-bold mb-3">Preparat per sorprendre algú?</h3>
+                    <p class="mb-5">Visita'ns a la nostra floristeria i prepararem el teu ram ideal.</p>
+                    <a href="#botiga" class="boto">Veure horaris i contacte</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== SECCIÓN 7: FOOTER ========== -->
+
+    <!-- Fondo verde, texto crema y padding vertical de 48px -->
+    <footer id="botiga" class="bg-accent text-text-boto py-12">
+
+        <!-- Bloques verticales en móvil y horizontales desde tablet -->
+        <!-- justify-between: separa los bloques | gap-10: 40px -->
+        <div class="contenidor flex flex-col md:flex-row justify-between gap-10">
+
+            <!-- Bloque 1: información del negocio -->
+            <div class="flex-1">
+                <h2 class="text-seccio font-bold mb-4">❀ El Jardinet</h2>
+                <p class="mb-4">Flors que expliquen històries.</p>
+                <p>Carrer del Jardí, 10</p>
+                <p>Terrassa</p>
+                <p>Dilluns a dissabte: 9:00 - 19:00</p>
+                <p class="text-petit mt-3">Dades fictícies. Projecte educatiu.</p>
+            </div>
+
+            <!-- Bloque 2: enlaces de navegación -->
+            <div class="flex-1">
+                <h2 class="text-subtitol font-bold mb-4">Explora</h2>
+                <!-- Enlaces verticales separados por 12px -->
+                <nav aria-label="Navegació del peu" class="flex flex-col gap-3">
+                    <a href="#inici" class="enllac">Inici</a>
+                    <a href="#nosaltres" class="enllac">Nosaltres</a>
+                    <a href="#rams" class="enllac">Els nostres rams</a>
+                    <a href="#casaments" class="enllac">Casaments</a>
+                    <a href="#contacte" class="enllac">Contacte</a>
+                    <a href="guia.html" class="enllac underline">Guia d'estil</a>
+                </nav>
+            </div>
+
+            <!-- Bloque 3: créditos de los recursos -->
+            <div class="flex-1">
+                <h2 class="text-subtitol font-bold mb-4">Crèdits</h2>
+                <!-- Sustituir por los créditos reales de las imágenes -->
+                <p class="text-petit mb-3">Imatges: pendent d'indicar autor, font i llicència.</p>
+                <p class="text-petit mb-3">Tailwind CSS 4 · Llicència MIT.</p>
+                <p class="text-petit">Tipografies del sistema: system-ui i Georgia.</p>
+            </div>
+        </div>
+
+        <!-- Parte inferior: margen superior, borde y texto centrado -->
+        <div class="contenidor mt-10 pt-6 border-t border-text-boto text-center">
+            <p class="text-petit">El Jardinet · Jesus Torrecillas · ACT08</p>
+        </div>
+    </footer>
+</body>
+</html>
